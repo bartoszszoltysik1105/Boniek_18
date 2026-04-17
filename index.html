@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeria</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="background-layer" id="backgroundLayer"></div>
+  <div class="page-shell">
+    <header class="topbar">
+      <h1>Galeria</h1>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Nasze wspomnienia</p>
+        <h2></h2>
+        <p class="hero-text">Parę nagrań, żebyś o mnie nie zapominał.</p>
+      </section>
+
+      <section class="player-section">
+        <div class="player-frame">
+          <button class="player-arrow left" id="prevButton">←</button>
+          <div class="player-thumb">
+            <video id="main-player" class="main-player" controls preload="metadata">
+              Twoja przeglądarka nie obsługuje wideo.
+            </video>
+          </div>
+          <button class="player-arrow right" id="nextButton">→</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const recordings = [
+      { src: 'nagrania/369B2115-8688-4863-8F10-1AABDE926D3B.MP4', label: 'Pierwsze nagranie' },
+      { src: 'nagrania/4791008A-522C-479C-876E-93F345982C14.MP4', label: 'Kolejne wspomnienie' },
+      { src: 'nagrania/4E166EFC-8843-42E1-9B61-3D4B5D6D0AC6.MP4', label: 'Późniejsza chwila' },
+      { src: 'nagrania/5BCD9934-86FC-474D-A78B-15D62533CEED.MP4', label: 'Szybka migawka' },
+      { src: 'nagrania/765B8587-ABBD-48D0-B2A3-DE7489F67CED.MP4', label: 'Dokładnie tu' },
+      { src: 'nagrania/990B0DFD-42A6-495B-917E-A104A0EA5F7F.MP4', label: 'Następny film' },
+      { src: 'nagrania/A5AE6A22-F0E6-4F25-98ED-50F69BE939EE.MP4', label: 'Mała historia' },
+      { src: 'nagrania/AC90D367-34F4-433D-967F-6E25801F386A.MP4', label: 'Tutaj nas widzisz' },
+      { src: 'nagrania/AD21D25A-26CC-4242-9C6F-A258CEB0A924.MP4', label: 'Kolejna scena' },
+      { src: 'nagrania/AF9586CC-B77D-42E5-9D87-A4D2385A4B17.MP4', label: 'Cichy moment' },
+      { src: 'nagrania/CE2732A5-B8B5-4AD0-8FF3-770FF3548410.MP4', label: 'Dalsze nagranie' },
+      { src: 'nagrania/D537A571-1594-4075-BA58-046D371E595C.MP4', label: 'Kolejny fragment' },
+      { src: 'nagrania/E2AC7ACE-8A8B-48F2-A867-868B41519BED.MP4', label: 'Jeszcze jedno' },
+      { src: 'nagrania/F060D3BD-8785-4680-88DC-D661E5B39D8A.MP4', label: 'Ostatni klip' },
+      { src: 'nagrania/filtered-B9251A36-2253-4264-8948-4658DC113C0E.MP4', label: 'Wersja selekcjonowana' },
+      { src: 'nagrania/IMG_0215.MOV', label: 'MOV 1' },
+      { src: 'nagrania/IMG_0316.MOV', label: 'MOV 2' },
+      { src: 'nagrania/IMG_0547.MOV', label: 'MOV 3' },
+      { src: 'nagrania/IMG_0548.MOV', label: 'MOV 4' },
+      { src: 'nagrania/IMG_1043.MOV', label: 'MOV 5' },
+      { src: 'nagrania/IMG_1229.MOV', label: 'MOV 6' },
+      { src: 'nagrania/IMG_1559.MOV', label: 'MOV 7' },
+      { src: 'nagrania/IMG_1600.MOV', label: 'MOV 8' },
+      { src: 'nagrania/IMG_3522.MOV', label: 'MOV 9' },
+      { src: 'nagrania/IMG_4308.MOV', label: 'MOV 10' },
+      { src: 'nagrania/IMG_4391.MOV', label: 'MOV 11' }
+    ];
+
+    const player = document.getElementById('main-player');
+    const prevButton = document.getElementById('prevButton');
+    const nextButton = document.getElementById('nextButton');
+    const backgroundLayer = document.getElementById('backgroundLayer');
+
+    let currentIndex = 0;
+
+    function loadRecording(index) {
+      currentIndex = (index + recordings.length) % recordings.length;
+      player.src = recordings[currentIndex].src;
+      player.load();
+      player.play().catch(() => {});
+    }
+
+    prevButton.addEventListener('click', () => loadRecording(currentIndex - 1));
+    nextButton.addEventListener('click', () => loadRecording(currentIndex + 1));
+
+    function placeFloatingPhotos() {
+      const photoFiles = [
+        'IMG_0089.jpg',
+        'IMG_0089_—_kopia.jpg',
+        'IMG_0360.jpg',
+        'IMG_0360_—_kopia.jpg',
+        'IMG_0865.JPG',
+        'IMG_1115.jpg',
+        'IMG_1115_—_kopia.jpg',
+        'IMG_1124.jpg',
+        'IMG_1124_—_kopia.jpg',
+        'IMG_1128.JPG',
+        'IMG_1315.JPG',
+        'IMG_1418.JPG',
+        'IMG_1483.jpg',
+        'IMG_1483_—_kopia.jpg',
+        'IMG_1485.jpg',
+        'IMG_1485_—_kopia.jpg',
+        'IMG_1555.jpg',
+        'IMG_1555_—_kopia.jpg',
+        'IMG_2168.JPG',
+        'IMG_2562.JPG',
+        'IMG_2668.JPG',
+        'IMG_2669.JPG',
+        'IMG_2722.JPG',
+        'IMG_3917.JPG',
+        'IMG_3919.jpg',
+        'IMG_4259.JPG'
+      ];
+      const layer = backgroundLayer;
+      const count = 16;
+
+      for (let i = 0; i < count; i += 1) {
+        const file = photoFiles[Math.floor(Math.random() * photoFiles.length)];
+        const img = document.createElement('img');
+        img.src = `zdjecia/${file}`;
+        img.alt = '';
+        img.className = 'floating-photo';
+        const size = 64 + Math.random() * 86;
+        img.style.width = `${size}px`;
+        img.style.left = `${5 + Math.random() * 80}%`;
+        img.style.top = `${5 + Math.random() * 80}%`;
+        img.style.opacity = `${0.18 + Math.random() * 0.32}`;
+        img.style.setProperty('--rotate', `${-30 + Math.random() * 60}deg`);
+        img.style.setProperty('--duration', `${10 + Math.random() * 12}s`);
+        img.style.setProperty('--delay', `${-Math.random() * 10}s`);
+
+        let dragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        const onPointerMove = (event) => {
+          if (!dragging) return;
+          event.preventDefault();
+          const x = event.clientX || event.touches?.[0]?.clientX;
+          const y = event.clientY || event.touches?.[0]?.clientY;
+          if (x == null || y == null) return;
+          const maxX = window.innerWidth - img.offsetWidth - 20;
+          const maxY = window.innerHeight - img.offsetHeight - 20;
+          img.style.left = `${Math.min(maxX, Math.max(10, x - offsetX))}px`;
+          img.style.top = `${Math.min(maxY, Math.max(10, y - offsetY))}px`;
+        };
+
+        const startDrag = (event) => {
+          event.preventDefault();
+          dragging = true;
+          img.style.animationPlayState = 'paused';
+          img.style.zIndex = 10;
+          const x = event.clientX || event.touches?.[0]?.clientX;
+          const y = event.clientY || event.touches?.[0]?.clientY;
+          offsetX = x - img.getBoundingClientRect().left;
+          offsetY = y - img.getBoundingClientRect().top;
+          window.addEventListener('pointermove', onPointerMove);
+          window.addEventListener('pointerup', stopDrag);
+          window.addEventListener('touchmove', onPointerMove, { passive: false });
+          window.addEventListener('touchend', stopDrag);
+        };
+
+        const stopDrag = () => {
+          dragging = false;
+          img.style.animationPlayState = 'running';
+          img.style.zIndex = '';
+          window.removeEventListener('pointermove', onPointerMove);
+          window.removeEventListener('pointerup', stopDrag);
+          window.removeEventListener('touchmove', onPointerMove);
+          window.removeEventListener('touchend', stopDrag);
+        };
+
+        img.addEventListener('pointerdown', startDrag);
+        img.addEventListener('touchstart', startDrag, { passive: false });
+
+        layer.appendChild(img);
+      }
+    }
+
+    placeFloatingPhotos();
+    loadRecording(0);
+  </script>
+</body>
+</html>
